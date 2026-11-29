@@ -726,6 +726,18 @@
 
   <div id="toast" class="toast"></div>
 
+    <script>
+    window.__rbQueue = window.__rbQueue || [];
+    function __deferGlobalFn(name) {
+      if (typeof window[name] !== "function") {
+        window[name] = function(...args) {
+          window.__rbQueue.push({ name, args });
+        };
+      }
+    }
+    ["changeTheme","switchMode","switchBuyerTab","switchAdminSub","setCategory","toggleFlip","selectTable","changeQty","submitOrder","loginAdmin","logoutAdmin","enableAndTestSound","addMenuItem","toggleAvailability","deleteMenuItem","updateOrderStatus","handleImageFile","previewUrlImage"].forEach(__deferGlobalFn);
+  </script>
+
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
@@ -1130,7 +1142,7 @@
 
       const note = document.getElementById("orderNote").value.trim();
       const newOrder = {
-        id: "ord_" + crypto.randomUUID().slice(0, 8),
+        id: crypto.randomUUID(),
         table_number: selectedTable,
         buyer_token: buyerToken,
         items,
@@ -1286,7 +1298,7 @@
       if (!name || isNaN(price) || price < 0) return showToast("Isi nama menu dan harga yang valid");
 
       const newMenu = {
-        id: "rb_" + crypto.randomUUID().slice(0, 8),
+        id: crypto.randomUUID(),
         name,
         category,
         price,
@@ -1385,6 +1397,7 @@
     window.addMenuItem = addMenuItem;
     window.toggleAvailability = toggleAvailability;
     window.deleteMenuItem = deleteMenuItem;
+    window.updateOrderStatus = updateOrderStatus;
     window.handleImageFile = handleImageFile;
     window.previewUrlImage = previewUrlImage;
 
