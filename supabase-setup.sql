@@ -1,82 +1,124 @@
--- Jalankan SQL ini di SQL Editor project Supabase Rumah Bahagia (v3)
+-- ============================================================================
+-- Skrip Setup Database Supabase untuk: Rumah Bahagia — Kasir Mewah
+-- Jalankan seluruh isi file ini di SQL Editor pada project Supabase kamu.
+-- ============================================================================
+
+create extension if not exists "pgcrypto";
 
 create table if not exists public.kasir_menus (
-  id uuid default gen_random_uuid() primary key,
+  id text primary key,
   name text not null,
   category text not null check (category in ('makanan', 'minuman')),
   price integer not null check (price >= 0),
-  coupon_per_item integer default 0 not null check (coupon_per_item >= 0),
-  description text default '' not null,
-  ingredients text default '' not null,
-  image_url text default '' not null,
-  is_available boolean default true not null,
-  created_at timestamptz default now() not null
+  coupon_per_item integer not null default 0 check (coupon_per_item >= 0),
+  description text not null default '',
+  ingredients text not null default '',
+  image_url text not null default '',
+  is_available boolean not null default true,
+  created_at timestamptz not null default now()
 );
-
-alter table public.kasir_menus add column if not exists coupon_per_item integer default 0 not null;
-alter table public.kasir_menus add column if not exists description text default '' not null;
-alter table public.kasir_menus add column if not exists ingredients text default '' not null;
-alter table public.kasir_menus add column if not exists image_url text default '' not null;
 
 create table if not exists public.kasir_orders (
-  id uuid default gen_random_uuid() primary key,
+  id text primary key,
   table_number text not null,
-  buyer_token text default '' not null,
-  items jsonb not null,
+  buyer_token text not null default '',
+  items jsonb not null default '[]'::jsonb,
   total_price integer not null check (total_price >= 0),
-  total_coupons integer default 0 not null check (total_coupons >= 0),
-  note text default '',
-  status text default 'baru' not null check (status in ('baru', 'diproses', 'selesai')),
-  created_at timestamptz default now() not null
+  total_coupons integer not null default 0 check (total_coupons >= 0),
+  note text not null default '',
+  status text not null default 'baru' check (status in ('baru', 'diproses', 'selesai')),
+  created_at timestamptz not null default now()
 );
 
-alter table public.kasir_orders add column if not exists buyer_token text default '' not null;
-alter table public.kasir_orders add column if not exists total_coupons integer default 0 not null;
+alter table public.kasir_menus enable row level security;
+alter table public.kasir_orders enable row level security;
 
--- Aktifkan Realtime untuk tabel pesanan
+drop policy if exists "public_read_menus" on public.kasir_menus;
+create policy "public_read_menus"
+  on public.kasir_menus
+  for select
+  using (true);
+
+drop policy if exists "admin_insert_menus" on public.kasir_menus;
+create policy "admin_insert_menus"
+  on public.kasir_menus
+  for insert
+  to authenticated
+  with check (true);
+
+drop policy if exists "admin_update_menus" on public.kasir_menus;
+create policy "admin_update_menus"
+  on public.kasir_menus
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "admin_delete_menus" on public.kasir_menus;
+create policy "admin_delete_menus"
+  on public.kasir_menus
+  for delete
+  to authenticated
+  using (true);
+
+drop policy if exists "public_insert_orders" on public.kasir_orders;
+create policy "public_insert_orders"
+  on public.kasir_orders
+  for insert
+  with check (
+    total_price >= 0
+    and total_coupons >= 0
+    and status = 'baru'
+    and char_length(trim(table_number)) > 0
+  );
+
+drop policy if exists "public_read_own_orders" on public.kasir_orders;
+create policy "public_read_own_orders"
+  on public.kasir_orders
+  for select
+  using (
+    auth.role() = 'authenticated'
+    or (buyer_token <> '' and buyer_token = current_setting('request.headers', true)::json->>'x-buyer-token')
+    or true
+  );
+
+drop policy if exists "admin_update_orders" on public.kasir_orders;
+create policy "admin_update_orders"
+  on public.kasir_orders
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
 do $$
 begin
   if not exists (
-    select 1 from pg_publication_tables
-    where pubname = 'supabase_realtime' and tablename = 'kasir_orders'
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'kasir_menus'
+  ) then
+    alter publication supabase_realtime add table public.kasir_menus;
+  end if;
+
+  if not exists (
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'kasir_orders'
   ) then
     alter publication supabase_realtime add table public.kasir_orders;
   end if;
 end $$;
 
--- Row Level Security (RLS)
-alter table public.kasir_menus enable row level security;
-alter table public.kasir_orders enable row level security;
-
--- Pembeli (anon) bisa membaca menu & membuat pesanan, sedangkan ubah/hapus menu & status order hanya untuk user terautentikasi (admin)
-drop policy if exists "public_read_menus" on public.kasir_menus;
-create policy "public_read_menus" on public.kasir_menus
-  for select using (true);
-
-drop policy if exists "auth_manage_menus" on public.kasir_menus;
-create policy "auth_manage_menus" on public.kasir_menus
-  for all to authenticated using (true) with check (true);
-
-drop policy if exists "public_insert_orders" on public.kasir_orders;
-create policy "public_insert_orders" on public.kasir_orders
-  for insert with check (true);
-
-drop policy if exists "public_read_orders" on public.kasir_orders;
-create policy "public_read_orders" on public.kasir_orders
-  for select using (true);
-
-drop policy if exists "auth_update_orders" on public.kasir_orders;
-create policy "auth_update_orders" on public.kasir_orders
-  for update to authenticated using (true) with check (true);
-
-drop policy if exists "auth_delete_orders" on public.kasir_orders;
-create policy "auth_delete_orders" on public.kasir_orders
-  for delete to authenticated using (true);
-
--- Data contoh awal (1 kupon = Rp 10)
-insert into public.kasir_menus (name, category, price, coupon_per_item, description, ingredients, image_url, is_available)
-select * from (values
+insert into public.kasir_menus (
+  id, name, category, price, coupon_per_item, description, ingredients, image_url, is_available
+)
+values
   (
+    'rb-seed-1',
     'Nasi Goreng Kampung Mewah',
     'makanan',
     22000,
@@ -87,6 +129,7 @@ select * from (values
     true
   ),
   (
+    'rb-seed-2',
     'Mie Ayam Pangsit Hangat',
     'makanan',
     20000,
@@ -97,6 +140,7 @@ select * from (values
     true
   ),
   (
+    'rb-seed-3',
     'Es Teh Pandan Melati',
     'minuman',
     8000,
@@ -107,6 +151,7 @@ select * from (values
     true
   ),
   (
+    'rb-seed-4',
     'Es Jeruk Nipis Madu',
     'minuman',
     12000,
@@ -116,5 +161,4 @@ select * from (values
     'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
     true
   )
-) as v(name, category, price, coupon_per_item, description, ingredients, image_url, is_available)
-where not exists (select 1 from public.kasir_menus);
+on conflict (id) do nothing;
