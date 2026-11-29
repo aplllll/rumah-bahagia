@@ -1,0 +1,13 @@
+{
+  "name": "rumah-bahagia-kasir-mewah",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Rumah Bahagia — Kasir Mewah: grid 2 kolom di HP, animasi balik kartu, kupon per pembeli tanpa login, login admin Supabase Auth, notifikasi ting-ting-ting & ilustrasi tangan ke tombol order",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}
