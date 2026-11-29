@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #fdfaf5;
@@ -93,12 +92,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .serif-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
+    .serif-brand { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
     h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
 
     .topbar {
@@ -125,13 +119,7 @@
       gap: 10px;
     }
 
-    .brand-block {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .brand-block { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .brand-title { font-size: 1.4rem; line-height: 1; }
 
     .luxury-tag {
@@ -156,17 +144,12 @@
       color: var(--primary);
     }
 
-    .conn-pill.offline {
-      background: rgba(220, 38, 38, 0.12);
-      color: var(--danger);
+    .conn-pill.warn {
+      background: rgba(217, 119, 6, 0.14);
+      color: #b45309;
     }
 
-    .controls-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .theme-select {
       width: auto;
@@ -201,16 +184,9 @@
       cursor: pointer;
     }
 
-    .mode-btn.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-    }
+    .mode-btn.active { background: var(--primary); color: var(--primary-ink); }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 16px 12px;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 16px 12px; }
 
     .hero-banner {
       background: var(--surface);
@@ -238,12 +214,7 @@
 
     .coupon-highlight strong { color: var(--gold); }
 
-    .subnav {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
+    .subnav { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 
     .chip {
       border: 1px solid var(--border);
@@ -256,13 +227,8 @@
       cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border-color: var(--primary);
-    }
+    .chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 
-    /* 2 KOLOM DI HP DAN LEBIH BANYAK DI LAYAR LEBAR */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -278,15 +244,8 @@
       }
     }
 
-    /* Animasi 3D Flip Card yang Halus + Bounce */
-    .flip-card {
-      perspective: 1200px;
-      min-height: 325px;
-    }
-
-    @media (min-width: 720px) {
-      .flip-card { min-height: 355px; }
-    }
+    .flip-card { perspective: 1200px; min-height: 325px; }
+    @media (min-width: 720px) { .flip-card { min-height: 355px; } }
 
     .flip-inner {
       position: relative;
@@ -297,13 +256,9 @@
       transition: transform 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @media (min-width: 720px) {
-      .flip-inner { min-height: 355px; }
-    }
+    @media (min-width: 720px) { .flip-inner { min-height: 355px; } }
 
-    .flip-card.flipped .flip-inner {
-      transform: rotateY(180deg) scale(1.015);
-    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg) scale(1.015); }
 
     .flip-face {
       position: absolute;
@@ -321,21 +276,12 @@
       overflow: hidden;
     }
 
-    @media (min-width: 720px) {
-      .flip-face { padding: 14px; }
-    }
+    @media (min-width: 720px) { .flip-face { padding: 14px; } }
 
     .flip-back {
       transform: rotateY(180deg);
       background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 100%);
       border: 1px solid rgba(180, 138, 44, 0.35);
-      animation: backGlow 0.55s ease;
-    }
-
-    @keyframes backGlow {
-      0% { box-shadow: 0 0 0 rgba(180, 138, 44, 0); }
-      60% { box-shadow: 0 12px 26px rgba(180, 138, 44, 0.22); }
-      100% { box-shadow: var(--shadow); }
     }
 
     .menu-img-wrap {
@@ -348,9 +294,7 @@
       position: relative;
     }
 
-    @media (min-width: 720px) {
-      .menu-img-wrap { height: 145px; margin-bottom: 10px; }
-    }
+    @media (min-width: 720px) { .menu-img-wrap { height: 145px; margin-bottom: 10px; } }
 
     .menu-img-wrap img {
       width: 100%;
@@ -360,9 +304,7 @@
       transition: transform 0.35s ease;
     }
 
-    .flip-card:hover .menu-img-wrap img {
-      transform: scale(1.05);
-    }
+    .flip-card:hover .menu-img-wrap img { transform: scale(1.05); }
 
     .soldout-ribbon {
       position: absolute;
@@ -376,12 +318,7 @@
       border-radius: 999px;
     }
 
-    .card-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-    }
+    .card-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
 
     .menu-cat {
       font-size: 0.64rem;
@@ -400,32 +337,13 @@
       padding: 3px 7px;
       border-radius: 7px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .flip-trigger:active { transform: scale(0.92); }
-    .flip-trigger:hover { background: var(--surface-3); }
+    .menu-name { font-size: 0.86rem; font-weight: 700; margin: 4px 0 3px; line-height: 1.25; }
+    @media (min-width: 720px) { .menu-name { font-size: 1rem; } }
 
-    .menu-name {
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin: 4px 0 3px;
-      line-height: 1.25;
-    }
-
-    @media (min-width: 720px) {
-      .menu-name { font-size: 1rem; }
-    }
-
-    .menu-price {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    @media (min-width: 720px) {
-      .menu-price { font-size: 0.95rem; }
-    }
+    .menu-price { font-size: 0.84rem; font-weight: 700; color: var(--primary); }
+    @media (min-width: 720px) { .menu-price { font-size: 0.95rem; } }
 
     .coupon-badge {
       display: inline-block;
@@ -461,29 +379,12 @@
       cursor: pointer;
     }
 
-    @media (min-width: 720px) {
-      .qty-btn { width: 34px; height: 34px; font-size: 1rem; }
-    }
-
+    @media (min-width: 720px) { .qty-btn { width: 34px; height: 34px; font-size: 1rem; } }
     .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .qty-val { font-weight: 700; font-size: 0.82rem; }
 
-    .back-heading {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      margin-bottom: 2px;
-    }
-
-    .back-text {
-      font-size: 0.75rem;
-      line-height: 1.42;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
+    .back-heading { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--primary); margin-bottom: 2px; }
+    .back-text { font-size: 0.75rem; line-height: 1.42; margin-bottom: 8px; }
     @media (min-width: 720px) {
       .back-heading { font-size: 0.76rem; }
       .back-text { font-size: 0.84rem; }
@@ -527,11 +428,7 @@
       cursor: pointer;
     }
 
-    .table-btn.selected {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border-color: var(--primary);
-    }
+    .table-btn.selected { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 
     input, select, textarea {
       width: 100%;
@@ -547,29 +444,14 @@
 
     textarea { min-height: 68px; resize: vertical; }
 
-    /* Tangan Kartun Mengarah ke Tombol Order */
-    .order-cta-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pointer-hand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-    }
+    .order-cta-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .pointer-hand-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--primary); }
 
     .cartoon-hand {
       width: 44px;
       height: 44px;
       flex-shrink: 0;
       animation: pointDownBounce 1.15s ease-in-out infinite;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
     }
 
     @keyframes pointDownBounce {
@@ -588,105 +470,32 @@
       font-size: 0.92rem;
       padding: 13px 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
     }
 
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:active { transform: scale(0.98); }
 
-    .btn-sm {
-      border: none;
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-sm { border: none; border-radius: 9px; padding: 7px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .btn-ok { background: var(--primary); color: var(--primary-ink); }
     .btn-warn { background: #fef3c7; color: #92400e; }
     .btn-info { background: #e0f2fe; color: #075985; }
     .btn-danger { background: #fee2e2; color: #991b1b; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 16px; padding: 14px 16px; }
+    .stat-val { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-
-    .stat-val {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 4px;
-    }
-
-    .order-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--warn);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-
+    .order-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--warn); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .order-card.diproses { border-left-color: var(--info); }
     .order-card.selesai { border-left-color: var(--primary); opacity: 0.88; }
 
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
     .badge.baru { background: #fef3c7; color: #92400e; }
     .badge.diproses { background: #e0f2fe; color: #075985; }
     .badge.selesai { background: #ccfbf1; color: #115e59; }
 
-    .menu-manage-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .thumb-mini {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: var(--surface-3);
-      flex-shrink: 0;
-    }
-
-    .img-preview {
-      width: 100%;
-      max-height: 170px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      display: none;
-    }
+    .menu-manage-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .thumb-mini { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--surface-3); flex-shrink: 0; }
+    .img-preview { width: 100%; max-height: 170px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; display: none; }
 
     .toast {
       position: fixed;
@@ -714,7 +523,7 @@
       <div class="brand-block">
         <span class="serif-brand brand-title">Rumah Bahagia</span>
         <span class="luxury-tag">Kasir Mewah</span>
-        <span id="connBadge" class="conn-pill offline">Belum Terhubung Supabase</span>
+        <span id="connPill" class="conn-pill">Supabase Otomatis</span>
       </div>
 
       <div class="controls-right">
@@ -733,7 +542,6 @@
     </div>
   </header>
 
-  <!-- MODE PEMBELI -->
   <main id="buyerSection" class="container">
     <div class="hero-banner">
       <div>
@@ -741,7 +549,7 @@
         <p class="hero-sub">Pilih makanan &amp; minuman, balik kartu untuk lihat pengertian &amp; bahan, lalu pilih meja Anda.</p>
       </div>
       <div class="coupon-highlight">
-        <strong>Kupon Perangkat Ini:</strong> Setiap pembeli punya kupon sendiri tanpa perlu login. <strong>1 Kupon = Rp 10</strong>.
+        <strong>Kupon Perangkat Ini:</strong> Kupon otomatis tersimpan per pembeli tanpa login. <strong>1 Kupon = Rp 10</strong>.
       </div>
     </div>
 
@@ -783,7 +591,6 @@
 
         <div class="order-cta-wrap">
           <div class="pointer-hand-row">
-            <!-- Ilustrasi Kartun Tangan Menunjuk ke Bawah ke Tombol Order -->
             <svg class="cartoon-hand" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="32" cy="32" r="29" fill="currentColor" fill-opacity="0.12"/>
               <path d="M27 14C27 11.7909 28.7909 10 31 10C33.2091 10 35 11.7909 35 14V31H43.5C45.9853 31 48 33.0147 48 35.5C48 36.12 47.8744 36.7113 47.6473 37.2494L44.2286 46.5193C43.1338 49.4867 40.3005 51.4643 37.1394 51.4643H28.5C24.3579 51.4643 21 48.1064 21 43.9643V34.5C21 32.567 22.567 31 24.5 31H27V14Z" fill="#FCD5B5" stroke="#2C1D18" stroke-width="2.6" stroke-linejoin="round"/>
@@ -813,28 +620,20 @@
     </section>
   </main>
 
-  <!-- MODE ADMIN -->
   <main id="adminSection" class="container hidden">
     <div id="adminLoginCard" class="card" style="max-width:460px; margin:20px auto;">
       <div class="section-title"><span>Login Admin Rumah Bahagia</span></div>
       <p class="muted" style="margin-bottom:12px;">
-        Masuk menggunakan akun email &amp; password admin yang terdaftar di Supabase Auth.
+        Masuk menggunakan akun email &amp; password admin yang sudah dibuat di Supabase Auth.
       </p>
 
       <label class="muted" for="loginEmail">Email Admin</label>
-      <input id="loginEmail" type="email" placeholder="nama@domain.com" autocomplete="username" />
+      <input id="loginEmail" type="email" placeholder="Masukkan email admin" autocomplete="username" />
 
       <label class="muted" for="loginPassword">Password Admin</label>
       <input id="loginPassword" type="password" placeholder="Masukkan password admin" autocomplete="current-password" />
 
       <button type="button" class="btn-primary" onclick="loginAdmin()">Masuk ke Panel Admin</button>
-
-      <details style="margin-top:14px;">
-        <summary class="muted" style="cursor:pointer; font-weight:600;">Pengaturan Koneksi Supabase</summary>
-        <input id="sbUrlInput" type="text" placeholder="https://xxxxxxxxxxxx.supabase.co" style="margin-top:8px;" />
-        <input id="sbKeyInput" type="text" placeholder="Supabase anon public key..." />
-        <button type="button" class="btn-sm btn-info" onclick="saveSupabaseConfig()">Simpan Koneksi</button>
-      </details>
     </div>
 
     <div id="adminPanel" class="hidden">
@@ -927,27 +726,36 @@
 
   <div id="toast" class="toast"></div>
 
-  <script>
-    const COUPON_VALUE_RP = 10; // 1 kupon = Rp 10
-    const STORAGE_CFG = "rb_kasir_sb_cfg_v3";
-    const STORAGE_THEME = "rb_kasir_theme_v3";
-    const STORAGE_BUYER_TOKEN = "rb_buyer_token_v3";
-    const STORAGE_MY_COUPONS = "rb_my_coupons_v3";
-    const STORAGE_MY_ORDERS = "rb_my_orders_v3";
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
-    let sbClient = null;
-    let realtimeChannel = null;
+    const DEFAULT_SUPABASE_URL = "https://ytkbxkvxphyfjasvmkwj.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_reLpb_qk6pe_fuN9psVDYA_5hPs6jdz";
+    const COUPON_VALUE_RP = 10;
+    const STORAGE_THEME = "rb_v3_theme";
+    const STORAGE_BUYER_TOKEN = "rb_v3_buyer_token";
+
+    const supabase = createClient(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false
+      }
+    });
+
     let menus = [];
     let orders = [];
-    let buyerToken = "";
-    let myCoupons = 0;
     let myOrders = [];
+    let buyerToken = "";
+    let isAdminLoggedIn = false;
     let cart = {};
     let flippedIds = {};
     let selectedTable = "Meja 1";
     let activeCategory = "semua";
-    let isAdminLoggedIn = false;
     let uploadedImageData = "";
+    let knownOrderIds = new Set();
+    let realtimeChannel = null;
+    let pollTimer = null;
     let audioCtx = null;
 
     function formatRp(num) {
@@ -962,7 +770,6 @@
       window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
 
-    // Token unik per perangkat pembeli agar kupon milik masing-masing pembeli tanpa login
     function getOrCreateBuyerToken() {
       let tok = localStorage.getItem(STORAGE_BUYER_TOKEN);
       if (!tok) {
@@ -982,6 +789,13 @@
       document.body.setAttribute("data-theme", saved);
       const sel = document.getElementById("themeSelect");
       if (sel) sel.value = saved;
+    }
+
+    function setConnStatus(ok, text) {
+      const pill = document.getElementById("connPill");
+      if (!pill) return;
+      pill.textContent = text;
+      pill.classList.toggle("warn", !ok);
     }
 
     function playTingTingTing() {
@@ -1008,8 +822,8 @@
           osc.start(start);
           osc.stop(start + 0.34);
         });
-      } catch (err) {
-        console.warn("Audio warning:", err);
+      } catch (e) {
+        console.warn("Audio warning:", e);
       }
     }
 
@@ -1020,151 +834,115 @@
       showToast("Suara notifikasi aktif (ting-ting-ting)");
     }
 
-    function getSavedConfig() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_CFG) || "null");
-      } catch {
-        return null;
-      }
-    }
-
-    async function initSupabase() {
-      const cfg = getSavedConfig();
-      const badge = document.getElementById("connBadge");
-
-      if (realtimeChannel && sbClient) {
-        await sbClient.removeChannel(realtimeChannel);
-        realtimeChannel = null;
-      }
-
-      if (cfg && cfg.url && cfg.key && window.supabase) {
-        sbClient = window.supabase.createClient(cfg.url, cfg.key);
-        document.getElementById("sbUrlInput").value = cfg.url;
-        document.getElementById("sbKeyInput").value = cfg.key;
-        badge.textContent = "Supabase Terhubung";
-        badge.classList.remove("offline");
-
-        const { data: sessData } = await sbClient.auth.getSession();
-        isAdminLoggedIn = !!(sessData && sessData.session);
-        syncAdminLockUI();
-
-        await loadDataFromSupabase();
-        subscribeRealtime();
-      } else {
-        sbClient = null;
-        isAdminLoggedIn = false;
-        syncAdminLockUI();
-        badge.textContent = "Belum Terhubung Supabase";
-        badge.classList.add("offline");
-        menus = [];
-        orders = [];
-        renderAll();
-      }
-    }
-
-    async function saveSupabaseConfig() {
-      const url = document.getElementById("sbUrlInput").value.trim();
-      const key = document.getElementById("sbKeyInput").value.trim();
-      if (!url || !key) return showToast("Isi URL dan Anon Key Supabase dulu");
-      localStorage.setItem(STORAGE_CFG, JSON.stringify({ url, key }));
-      await initSupabase();
-      showToast("Koneksi Supabase disimpan");
-    }
-
-    async function loadDataFromSupabase() {
-      if (!sbClient) return;
-
-      const { data: mData } = await sbClient
+    async function fetchMenus() {
+      const { data, error } = await supabase
         .from("kasir_menus")
         .select("*")
         .order("created_at", { ascending: true });
-      if (mData) menus = mData;
 
-      const { data: oData } = await sbClient
+      if (error) {
+        setConnStatus(false, "Cek SQL / RLS");
+        return;
+      }
+      setConnStatus(true, "Supabase Terhubung");
+      menus = data || [];
+      renderBuyerMenu();
+      renderAdminMenu();
+    }
+
+    async function fetchMyOrders() {
+      if (!buyerToken) return;
+      const { data, error } = await supabase
+        .from("kasir_orders")
+        .select("*")
+        .eq("buyer_token", buyerToken)
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (!error && Array.isArray(data)) {
+        myOrders = data;
+        renderBuyerCoupons();
+      }
+    }
+
+    async function fetchAdminOrders({ notifyNew = false } = {}) {
+      if (!isAdminLoggedIn) return;
+      const { data, error } = await supabase
         .from("kasir_orders")
         .select("*")
         .order("created_at", { ascending: false })
         .limit(100);
-      if (oData) {
-        orders = oData;
-        const mine = oData.filter((o) => o.buyer_token === buyerToken);
-        if (mine.length) {
-          myOrders = mine;
-          myCoupons = mine.reduce((sum, o) => sum + Number(o.total_coupons || 0), 0);
-          localStorage.setItem(STORAGE_MY_ORDERS, JSON.stringify(myOrders));
-          localStorage.setItem(STORAGE_MY_COUPONS, String(myCoupons));
-        }
-      }
 
-      renderAll();
+      if (!error && Array.isArray(data)) {
+        const isFirstLoad = knownOrderIds.size === 0;
+        let hasNew = false;
+
+        for (const ord of data) {
+          if (!knownOrderIds.has(ord.id)) {
+            knownOrderIds.add(ord.id);
+            if (!isFirstLoad && notifyNew && ord.status === "baru") {
+              hasNew = true;
+              showToast(`Pesanan baru masuk dari ${ord.table_number}!`);
+            }
+          }
+        }
+
+        if (hasNew) playTingTingTing();
+        orders = data;
+        renderOrders();
+        renderStats();
+      }
     }
 
-    function subscribeRealtime() {
-      if (!sbClient) return;
-      realtimeChannel = sbClient
-        .channel("rumah-bahagia-orders-v3")
-        .on(
-          "postgres_changes",
-          { event: "INSERT", schema: "public", table: "kasir_orders" },
-          (payload) => {
-            const incoming = payload.new;
-            if (!orders.some((o) => o.id === incoming.id)) {
-              orders.unshift(incoming);
-            }
-            if (incoming.buyer_token === buyerToken && !myOrders.some((o) => o.id === incoming.id)) {
-              myOrders.unshift(incoming);
-              myCoupons += Number(incoming.total_coupons || 0);
-              localStorage.setItem(STORAGE_MY_ORDERS, JSON.stringify(myOrders));
-              localStorage.setItem(STORAGE_MY_COUPONS, String(myCoupons));
-            }
-            if (isAdminLoggedIn) {
-              playTingTingTing();
-              showToast(`Pesanan baru masuk dari ${incoming.table_number}!`);
-            }
-            renderOrders();
-            renderStats();
-            renderBuyerCoupons();
+    function setupRealtime() {
+      if (realtimeChannel) {
+        supabase.removeChannel(realtimeChannel);
+        realtimeChannel = null;
+      }
+
+      realtimeChannel = supabase
+        .channel("rumah-bahagia-realtime")
+        .on("postgres_changes", { event: "*", schema: "public", table: "kasir_menus" }, async () => {
+          await fetchMenus();
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "kasir_orders" }, async () => {
+          await fetchMyOrders();
+          if (isAdminLoggedIn) {
+            await fetchAdminOrders({ notifyNew: true });
           }
-        )
-        .on(
-          "postgres_changes",
-          { event: "UPDATE", schema: "public", table: "kasir_orders" },
-          (payload) => {
-            orders = orders.map((o) => (o.id === payload.new.id ? payload.new : o));
-            myOrders = myOrders.map((o) => (o.id === payload.new.id ? payload.new : o));
-            localStorage.setItem(STORAGE_MY_ORDERS, JSON.stringify(myOrders));
-            renderOrders();
-            renderStats();
-            renderBuyerCoupons();
-          }
-        )
+        })
         .subscribe();
     }
 
-    async function loginAdmin() {
-      if (!sbClient) {
-        return showToast("Hubungkan URL & Anon Key Supabase terlebih dahulu");
+    async function checkSession() {
+      const { data } = await supabase.auth.getSession();
+      isAdminLoggedIn = !!(data && data.session);
+      syncAdminLockUI();
+      if (isAdminLoggedIn) {
+        await fetchAdminOrders({ notifyNew: false });
       }
+    }
+
+    async function loginAdmin() {
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
-      if (!email || !password) {
-        return showToast("Masukkan email dan password admin");
-      }
+      if (!email || !password) return showToast("Masukkan email dan password admin");
 
-      const { error } = await sbClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        return showToast("Login gagal: periksa kembali email dan password");
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error || !data?.session) {
+        return showToast(error?.message || "Email atau password admin salah");
       }
 
       document.getElementById("loginPassword").value = "";
       isAdminLoggedIn = true;
+      knownOrderIds = new Set();
       syncAdminLockUI();
-      await loadDataFromSupabase();
+      await fetchAdminOrders({ notifyNew: false });
       showToast("Berhasil masuk ke Panel Admin");
     }
 
     async function logoutAdmin() {
-      if (sbClient) await sbClient.auth.signOut();
+      await supabase.auth.signOut();
       isAdminLoggedIn = false;
       syncAdminLockUI();
       showToast("Anda sudah logout");
@@ -1181,7 +959,13 @@
       document.getElementById("adminSection").classList.toggle("hidden", isBuyer);
       document.getElementById("navBuyer").classList.toggle("active", isBuyer);
       document.getElementById("navAdmin").classList.toggle("active", !isBuyer);
-      if (!isBuyer) syncAdminLockUI();
+      if (!isBuyer) {
+        syncAdminLockUI();
+        if (isAdminLoggedIn) fetchAdminOrders({ notifyNew: false });
+      } else {
+        fetchMenus();
+        fetchMyOrders();
+      }
     }
 
     function switchBuyerTab(tab) {
@@ -1190,7 +974,7 @@
       document.getElementById("buyerCouponsTab").classList.toggle("hidden", isMenu);
       document.getElementById("buyerTabMenu").classList.toggle("active", isMenu);
       document.getElementById("buyerTabCoupons").classList.toggle("active", !isMenu);
-      if (!isMenu) renderBuyerCoupons();
+      if (!isMenu) fetchMyOrders();
     }
 
     function switchAdminSub(sub) {
@@ -1243,7 +1027,6 @@
     function renderCartSummary() {
       let totalRp = 0;
       let totalCoupons = 0;
-
       for (const [id, qty] of Object.entries(cart)) {
         const m = menus.find((x) => x.id === id);
         if (m && qty > 0) {
@@ -1251,7 +1034,6 @@
           totalCoupons += Number(m.coupon_per_item || 0) * qty;
         }
       }
-
       document.getElementById("cartTotal").textContent = formatRp(totalRp);
       document.getElementById("cartCoupons").textContent =
         `${totalCoupons} Kupon (${formatRp(totalCoupons * COUPON_VALUE_RP)})`;
@@ -1323,10 +1105,6 @@
     }
 
     async function submitOrder() {
-      if (!sbClient) {
-        return showToast("Koneksi Supabase belum diatur di menu Admin");
-      }
-
       const items = [];
       let totalRp = 0;
       let totalCoupons = 0;
@@ -1334,16 +1112,16 @@
       for (const [id, qty] of Object.entries(cart)) {
         const m = menus.find((x) => x.id === id);
         if (m && qty > 0) {
-          const cpnPer = Number(m.coupon_per_item || 0);
+          const cpnPerItem = Number(m.coupon_per_item || 0);
+          totalRp += Number(m.price || 0) * qty;
+          totalCoupons += cpnPerItem * qty;
           items.push({
             id: m.id,
             name: m.name,
             qty,
-            price: Number(m.price || 0),
-            coupon_per_item: cpnPer
+            price: m.price,
+            coupon_per_item: cpnPerItem
           });
-          totalRp += Number(m.price || 0) * qty;
-          totalCoupons += cpnPer * qty;
         }
       }
 
@@ -1351,7 +1129,8 @@
       if (!selectedTable) return showToast("Pilih nomor meja terlebih dahulu");
 
       const note = document.getElementById("orderNote").value.trim();
-      const payload = {
+      const newOrder = {
+        id: "ord_" + crypto.randomUUID().slice(0, 8),
         table_number: selectedTable,
         buyer_token: buyerToken,
         items,
@@ -1361,32 +1140,21 @@
         status: "baru"
       };
 
-      const { data, error } = await sbClient
-        .from("kasir_orders")
-        .insert([payload])
-        .select()
-        .single();
-
+      const { error } = await supabase.from("kasir_orders").insert([newOrder]);
       if (error) return showToast("Gagal kirim order: " + error.message);
-
-      if (data) {
-        myOrders.unshift(data);
-        myCoupons += totalCoupons;
-        localStorage.setItem(STORAGE_MY_ORDERS, JSON.stringify(myOrders));
-        localStorage.setItem(STORAGE_MY_COUPONS, String(myCoupons));
-      }
 
       cart = {};
       document.getElementById("orderNote").value = "";
       renderBuyerMenu();
       renderCartSummary();
-      renderBuyerCoupons();
+      await fetchMyOrders();
       showToast(`Pesanan ${selectedTable} terkirim! +${totalCoupons} kupon masuk ke perangkat Anda.`);
     }
 
     function renderBuyerCoupons() {
-      document.getElementById("myTotalCoupons").textContent = `${myCoupons} Kupon`;
-      document.getElementById("myCouponValue").textContent = formatRp(myCoupons * COUPON_VALUE_RP);
+      const totalCpn = myOrders.reduce((acc, o) => acc + Number(o.total_coupons || 0), 0);
+      document.getElementById("myTotalCoupons").textContent = `${totalCpn} Kupon`;
+      document.getElementById("myCouponValue").textContent = formatRp(totalCpn * COUPON_VALUE_RP);
 
       const list = document.getElementById("myOrdersList");
       if (!myOrders.length) {
@@ -1412,13 +1180,13 @@
     }
 
     async function updateOrderStatus(orderId, nextStatus) {
-      if (!isAdminLoggedIn || !sbClient) return showToast("Akses admin diperlukan");
-      const { error } = await sbClient
+      const { error } = await supabase
         .from("kasir_orders")
         .update({ status: nextStatus })
         .eq("id", orderId);
-      if (error) return showToast("Gagal update status: " + error.message);
-      await loadDataFromSupabase();
+
+      if (error) showToast("Gagal update status pesanan");
+      else await fetchAdminOrders({ notifyNew: false });
     }
 
     function renderOrders() {
@@ -1464,7 +1232,6 @@
       const totalOrders = orders.length;
       const totalRevenue = orders.reduce((s, o) => s + Number(o.total_price || 0), 0);
       const totalCoupons = orders.reduce((s, o) => s + Number(o.total_coupons || 0), 0);
-
       document.getElementById("statOrderCount").textContent = String(totalOrders);
       document.getElementById("statRevenue").textContent = formatRp(totalRevenue);
       document.getElementById("statCoupons").textContent = `${totalCoupons} Kupon`;
@@ -1473,7 +1240,6 @@
     function handleImageFile(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = new Image();
@@ -1509,8 +1275,6 @@
     }
 
     async function addMenuItem() {
-      if (!isAdminLoggedIn || !sbClient) return showToast("Login admin dulu");
-
       const name = document.getElementById("newMenuName").value.trim();
       const category = document.getElementById("newMenuCategory").value;
       const price = parseInt(document.getElementById("newMenuPrice").value, 10);
@@ -1519,11 +1283,10 @@
       const description = document.getElementById("newMenuDesc").value.trim();
       const ingredients = document.getElementById("newMenuIngredients").value.trim();
 
-      if (!name || isNaN(price) || price < 0) {
-        return showToast("Isi nama menu dan harga yang valid");
-      }
+      if (!name || isNaN(price) || price < 0) return showToast("Isi nama menu dan harga yang valid");
 
-      const item = {
+      const newMenu = {
+        id: "rb_" + crypto.randomUUID().slice(0, 8),
         name,
         category,
         price,
@@ -1534,8 +1297,8 @@
         is_available: true
       };
 
-      const { error } = await sbClient.from("kasir_menus").insert([item]);
-      if (error) return showToast("Gagal tambah menu: " + error.message);
+      const { error } = await supabase.from("kasir_menus").insert([newMenu]);
+      if (error) return showToast("Gagal menambah menu: " + error.message);
 
       document.getElementById("newMenuName").value = "";
       document.getElementById("newMenuPrice").value = "";
@@ -1547,26 +1310,31 @@
       uploadedImageData = "";
       document.getElementById("newMenuImgPreview").style.display = "none";
 
-      await loadDataFromSupabase();
-      showToast("Menu baru tersimpan");
+      await fetchMenus();
+      showToast("Menu baru tersimpan ke Supabase");
     }
 
     async function toggleAvailability(menuId, currentVal) {
-      if (!isAdminLoggedIn || !sbClient) return showToast("Login admin dulu");
-      const { error } = await sbClient
+      const { error } = await supabase
         .from("kasir_menus")
         .update({ is_available: !currentVal })
         .eq("id", menuId);
-      if (error) return showToast("Gagal ubah status menu");
-      await loadDataFromSupabase();
+
+      if (error) showToast("Gagal mengubah status menu");
+      else await fetchMenus();
     }
 
     async function deleteMenuItem(menuId) {
-      if (!isAdminLoggedIn || !sbClient) return showToast("Login admin dulu");
-      const { error } = await sbClient.from("kasir_menus").delete().eq("id", menuId);
-      if (error) return showToast("Gagal hapus menu");
-      await loadDataFromSupabase();
-      showToast("Menu dihapus");
+      const { error } = await supabase
+        .from("kasir_menus")
+        .delete()
+        .eq("id", menuId);
+
+      if (error) showToast("Gagal menghapus menu");
+      else {
+        await fetchMenus();
+        showToast("Menu dihapus");
+      }
     }
 
     function renderAdminMenu() {
@@ -1602,27 +1370,53 @@
         .join("");
     }
 
-    function renderAll() {
+    window.changeTheme = changeTheme;
+    window.switchMode = switchMode;
+    window.switchBuyerTab = switchBuyerTab;
+    window.switchAdminSub = switchAdminSub;
+    window.setCategory = setCategory;
+    window.toggleFlip = toggleFlip;
+    window.selectTable = selectTable;
+    window.changeQty = changeQty;
+    window.submitOrder = submitOrder;
+    window.loginAdmin = loginAdmin;
+    window.logoutAdmin = logoutAdmin;
+    window.enableAndTestSound = enableAndTestSound;
+    window.addMenuItem = addMenuItem;
+    window.toggleAvailability = toggleAvailability;
+    window.deleteMenuItem = deleteMenuItem;
+    window.handleImageFile = handleImageFile;
+    window.previewUrlImage = previewUrlImage;
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      isAdminLoggedIn = !!session;
+      syncAdminLockUI();
+      if (isAdminLoggedIn) {
+        fetchAdminOrders({ notifyNew: true });
+      }
+    });
+
+    async function initApp() {
+      initTheme();
+      buyerToken = getOrCreateBuyerToken();
       renderTables();
-      renderBuyerMenu();
       renderCartSummary();
-      renderOrders();
-      renderStats();
-      renderAdminMenu();
-      renderBuyerCoupons();
+      await fetchMenus();
+      await fetchMyOrders();
+      await checkSession();
+      setupRealtime();
+
+      pollTimer = setInterval(() => {
+        fetchMenus();
+        if (isAdminLoggedIn) {
+          fetchAdminOrders({ notifyNew: true });
+        } else {
+          fetchMyOrders();
+        }
+      }, 5000);
     }
 
-    buyerToken = getOrCreateBuyerToken();
-    myCoupons = Number(localStorage.getItem(STORAGE_MY_COUPONS) || "0");
-    try {
-      myOrders = JSON.parse(localStorage.getItem(STORAGE_MY_ORDERS) || "[]");
-    } catch {
-      myOrders = [];
-    }
-
-    initTheme();
-    syncAdminLockUI();
-    initSupabase();
+    initApp();
   </script>
 </body>
 </html>
